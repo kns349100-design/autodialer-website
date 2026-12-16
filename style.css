@@ -276,3 +276,43 @@ footer.site{background:var(--ink); color:#C6C9E6; padding:44px 0 28px;}
 }
 @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto;} }
 .doc ul.spec{padding-left:0;}
+
+/* ---------- Language toggle ---------- */
+.lang-toggle{
+  display:inline-flex; align-items:center; gap:2px; order:5; margin-left:14px;
+  border:1px solid var(--line); border-radius:20px; padding:3px; background:#fff;
+}
+.lang-toggle button{
+  font:inherit; font-size:13px; font-weight:700; line-height:1; cursor:pointer;
+  border:none; background:transparent; color:var(--slate);
+  padding:7px 12px; border-radius:16px;
+}
+.lang-toggle button.active{
+  background:linear-gradient(90deg, var(--blue), var(--violet)); color:#fff;
+}
+.lang-toggle .lang-sep{display:none;}
+@media (max-width:760px){
+  .lang-toggle{order:0; margin-left:auto; margin-right:8px;}
+  .lang-toggle button{padding:6px 10px; font-size:12.5px;}
+}
+html[lang="mr"] body{
+  font-family:"Noto Sans Devanagari","Nirmala UI","Mangal","Kohinoor Devanagari",var(--font);
+}
+
+/* ---------- 3-step install box ---------- */
+.install-box{
+  margin-top:20px; max-width:540px; background:#fff; border:1px solid var(--line);
+  border-radius:16px; padding:16px 18px;
+}
+.install-title{margin:0 0 10px; font-size:15px; font-weight:800; color:var(--ink);}
+.mini-steps{list-style:none; margin:0; padding:0; counter-reset:mini; display:grid; gap:10px;}
+.mini-steps li{
+  counter-increment:mini; display:flex; gap:10px; align-items:flex-start;
+  font-size:13.5px; line-height:1.5; color:var(--slate);
+}
+.mini-steps li::before{
+  content:counter(mini); flex-shrink:0; width:22px; height:22px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center; margin-top:1px;
+  background:linear-gradient(135deg, var(--blue), var(--violet)); color:#fff; font-weight:800; font-size:12px;
+}
+.mini-steps b{color:var(--ink);}
